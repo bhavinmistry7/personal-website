@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    background: #0a0a0a;               /* overscroll at top/bottom stays dark */
+    background: #0e0e0e;               /* overscroll at top/bottom stays dark */
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 3rem;          /* anchors clear the compact header */
@@ -16,7 +16,7 @@
   }
 
   ::selection {
-    background: #0a0a0a;
+    background: #0e0e0e;
     color: #f2f2f0;
   }
 
@@ -53,7 +53,7 @@
 
   /* Dev-only marker for content that still needs a URL */
   .todo-tag {
-    @apply rounded-sm bg-[#ff3b30] px-1 py-px font-mono text-[9px] uppercase tracking-wider text-white;
+    @apply rounded-sm bg-[#c8102e] px-1 py-px font-mono text-[9px] uppercase tracking-wider text-white;
   }
 }
 

@@ -4,33 +4,51 @@
 // Drafts: anything with an empty `href` (or `draft: true`) shows up in
 // `npm run dev` with a TODO tag, and is hidden automatically in production.
 // Photos: refer to them by slug (filename in /public/photos without .jpg).
-// Run `node scripts/optimize-photos.mjs` after adding originals to /originals.
+//   Add originals to /originals, then `npm run photos`.
+// Videos: refer to them by slug (filename in /public/videos without .mp4).
+//   Add MP4s to /originals/videos, then `npm run videos`.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type LinkItem = {
-  id:         string
-  label:      string          // "Instagram"
-  handle?:    string          // "@bhavinmistryy" (right-hand detail)
-  href:       string          // '' = not set yet (hidden in production)
-  featured?:  boolean         // rendered as the larger chrome row
-  sponsored?: boolean         // affiliate → rel="sponsored", counted for disclosure
+  id:           string
+  label:        string          // "Instagram", "Brand: 15% off"
+  href:         string          // '' = not set yet (hidden in production)
+  handle?:      string          // small right-hand detail on normal rows ("@bhavinmistryy", "Code BHAVIN")
+  group?:       string          // consecutive links with the same group get one label, e.g. 'Shop'
+  featured?:    boolean         // larger row: optional thumbnail + one-line description
+  thumbnail?:   string          // featured rows: photo slug or absolute image URL
+  description?: string          // featured rows: one line
+  sponsored?:   boolean         // affiliate / shop link → rel="sponsored"; its group shows the disclosure
+  draft?:       boolean
 }
 
 export type PhotoSet = {
   id:     string
-  title:  string              // "San Francisco, CA"
+  title:  string                // "San Francisco, CA"
   year:   string
-  photos: string[]            // slugs from photos.generated.json
+  photos: string[]              // slugs from photos.generated.json
 }
 
 export type Project = {
   id:          string
   title:       string
-  kind:        string         // "Data / AI"
+  kind:        string           // "Data / AI"
   year:        string
   description: string
   stack:       string[]
   href:        string
+}
+
+export type BrandVideo = {
+  id:      string
+  brand:   string               // "Nike"
+  title:   string               // short caption
+  file:    string               // slug in /public/videos ('' = not added yet)
+  poster?: string               // optional photo slug to use instead of the auto-generated poster
+  year?:   string
+  link?:   string               // optional link to the live campaign/post
+  audio?:  boolean              // keep the audio track when encoding (default: stripped)
+  draft?:  boolean
 }
 
 export type Video =
@@ -42,7 +60,7 @@ export type Favorite = {
   name:   string
   brand?: string
   price?: string
-  image:  string              // photo slug or absolute URL
+  image:  string                // photo slug or absolute URL
   href:   string
   draft?: boolean
 }
@@ -50,26 +68,50 @@ export type Favorite = {
 // ── IDENTITY ─────────────────────────────────────────────────────────────────
 export const profile = {
   name:        'Bhavin Mistry',
-  title:       'Technology Consultant · Creative Director',
-  location:    'NJ / NY',
+  bio:         'Content Creator · Creative Director · NJ/NYC',   // one line under the name
+  title:       'Content Creator · Creative Director',             // used in page title + share card
+  location:    'NJ / NYC',
   email:       'bhavinmistry198@gmail.com',
   url:         'https://bhavinmistry.club',
-  description: 'Bhavin Mistry: technology consultant and creative director. Photography, projects, videos and favorites, all in one place.',
-  heroPhoto:   'dsc01423',    // TODO(Bhavin): confirm hero image
+  description: 'Bhavin Mistry: content creator and creative director in NJ/NYC. Links, brand work, photography and partnerships.',
+  avatar:      'me-portrait',  // black & white crop is set in scripts/optimize-photos.mjs → TRANSFORMS
 }
 
-// ── LINKS (first screen, in this order) ──────────────────────────────────────
-export const links: LinkItem[] = [
-  { id: 'instagram', label: 'Instagram', handle: '@bhavinmistryy',   href: 'https://www.instagram.com/bhavinmistryy/' },
-  { id: 'tiktok',    label: 'TikTok',    handle: '',                 href: '' },  // TODO(Bhavin): URL + handle
-  { id: 'linkedin',  label: 'LinkedIn',  handle: 'in/bhavinmistry-', href: 'https://www.linkedin.com/in/bhavinmistry-/' },
-  { id: 'shopmy',    label: 'ShopMy',    handle: 'My storefront',    href: '', featured: true },  // TODO(Bhavin): URL; confirm which link is featured
-  // TODO(Bhavin): affiliate links go here, e.g.
-  // { id: 'brand', label: 'Brand: 15% off', handle: 'CODE BHAVIN', href: 'https://…', sponsored: true },
-  { id: 'github',    label: 'GitHub',    handle: '@bhavinmistry7',   href: 'https://github.com/bhavinmistry7' },
+// ── SOCIALS (icon row under the bio, and the first link rows) ────────────────
+export const socials: LinkItem[] = [
+  { id: 'instagram', label: 'Instagram', handle: '@bhavinmistryy', href: 'https://www.instagram.com/bhavinmistryy/' },
+  { id: 'tiktok',    label: 'TikTok',    handle: '',               href: '' },  // TODO(Bhavin): URL + handle
 ]
 
-// ── 01 PHOTOGRAPHY ───────────────────────────────────────────────────────────
+// ── LINKS (first screen, top to bottom) ──────────────────────────────────────
+// Add a link = add one object. Examples:
+//   normal:    { id: 'x', label: 'Brand: 15% off', handle: 'Code BHAVIN', href: 'https://…', group: 'Shop', sponsored: true }
+//   featured:  { id: 'y', label: 'My ShopMy', description: 'Everything I use', thumbnail: '<photo slug or URL>', href: 'https://…', group: 'Shop', featured: true, sponsored: true }
+// Keep links of the same group next to each other.
+export const links: LinkItem[] = [
+  ...socials,
+  // TODO(Bhavin): real shop / affiliate links. These drafts only show in `npm run dev`.
+  { id: 'shopmy', label: 'ShopMy storefront', description: 'Everything I use and recommend, in one place', href: '', group: 'Shop', featured: true, sponsored: true },
+  { id: 'aff-1',  label: 'Brand name: 15% off', handle: 'Code BHAVIN', href: '', group: 'Shop', sponsored: true, draft: true },
+  { id: 'aff-2',  label: 'Camera gear',         handle: 'Amazon',      href: '', group: 'Shop', sponsored: true, draft: true },
+  { id: 'fav-1',  label: 'Current read',        handle: 'Book',        href: '', group: 'Favorites', draft: true },
+]
+
+export const linkDisclosure = 'Some links are affiliate links. I may earn a commission.'
+
+// ── 01 CONTENT CREATOR ───────────────────────────────────────────────────────
+export const creator = {
+  // TODO(Bhavin): draft copy, rewrite in your voice
+  intro: 'I make short-form content about style, food and life between New Jersey and New York, and partner with brands that fit how I actually live.',
+  // Brand-deal videos. TODO(Bhavin): add MP4s to /originals/videos, set `file` to the filename (without .mp4), run `npm run videos`.
+  brandWork: [
+    { id: 'bw-draft-1', brand: 'Brand one',   title: 'Launch campaign, 30s',  file: '', year: '2026', draft: true },
+    { id: 'bw-draft-2', brand: 'Brand two',   title: 'Product review',        file: '', year: '2026', draft: true },
+    { id: 'bw-draft-3', brand: 'Brand three', title: 'Restaurant feature',    file: '', year: '2025', draft: true },
+  ] as BrandVideo[],
+}
+
+// ── 02 PHOTOGRAPHY ───────────────────────────────────────────────────────────
 // TODO(Bhavin): provisional selection. Pick sets + frames from the contact sheet.
 export const photography = {
   opener: 'dsc01699',
@@ -85,7 +127,7 @@ export const photography = {
   ] satisfies PhotoSet[],
 }
 
-// ── 02 WORK ──────────────────────────────────────────────────────────────────
+// ── 03 WORK ──────────────────────────────────────────────────────────────────
 export const work: Project[] = [
   {
     id:          'footy',
@@ -107,7 +149,7 @@ export const work: Project[] = [
   },
 ]
 
-// ── 03 VIDEOS ────────────────────────────────────────────────────────────────
+// ── 04 VIDEOS ────────────────────────────────────────────────────────────────
 // TODO(Bhavin): real videos. YouTube → { platform: 'youtube', videoId }.
 // TikTok / Reels → { platform: 'tiktok' | 'instagram', href, poster: '<photo slug>' }.
 export const videos: Video[] = [
@@ -115,7 +157,7 @@ export const videos: Video[] = [
   { id: 'v-draft-2', title: 'NAV @ Noto: recap',            year: '2026', platform: 'instagram', href: '', poster: 'dsc01901', draft: true },
 ]
 
-// ── 04 FAVORITES / SHOP ──────────────────────────────────────────────────────
+// ── 05 FAVORITES / SHOP ──────────────────────────────────────────────────────
 // TODO(Bhavin): individual items, or leave empty to show only the storefront link.
 export const favorites = {
   storefront: links.find((l) => l.id === 'shopmy')!,
@@ -127,32 +169,38 @@ export const favorites = {
   ] satisfies Favorite[],
 }
 
-// ── 05 BOOK ME ───────────────────────────────────────────────────────────────
-export const booking = {
-  business: 'Bhavin Mistry Media',
-  pitch:    'Photo, video and multi-camera live streams for events, artists and brands.',
-  stats: [
-    { value: '$10K+',  label: '2025 revenue' },
-    { value: '5,000+', label: 'Live viewers' },
-    { value: '10+',    label: 'Clients' },
-    { value: '50+',    label: 'Deliverables' },
+// ── 06 WORK WITH ME ──────────────────────────────────────────────────────────
+export const workWithMe = {
+  // TODO(Bhavin): draft copy, rewrite in your voice
+  pitch: 'Partnerships with brands I believe in, and creative direction for businesses that want content people actually watch.',
+  offers: [
+    { title: 'Brand partnerships',  description: 'Sponsored short-form content, integrations and launch campaigns for Instagram and TikTok.' },
+    { title: 'Creative direction',  description: 'Content strategy, concepts and shoot direction for businesses building their own channels.' },
   ],
-  cta:      'Book a shoot',
-  subject:  'Booking inquiry: Bhavin Mistry Media',
+  // TODO(Bhavin): fill in values. Empty values are hidden in production.
+  stats: [
+    { label: 'Followers',  value: '' },
+    { label: 'Avg. views', value: '' },
+    { label: 'Engagement', value: '' },
+  ],
+  cta:     'Work with me',
+  subject: 'Brand partnership inquiry',
 }
 
 // ── CHAPTER INDEX (header + anchors) ─────────────────────────────────────────
 // Numbers are assigned automatically from the chapters that are actually shown.
 // TODO(Bhavin): intros are draft copy. Rewrite in your voice.
 export const chapters = [
-  { id: 'photography', n: '01', label: 'Photography', intro: 'Concerts, cities and portraits, shot on assignment and for myself.' },
-  { id: 'work',        n: '02', label: 'Work',        intro: "Things I've built across data, AI and the web." },
-  { id: 'videos',      n: '03', label: 'Videos',      intro: 'Recaps, live streams and short films.' },
-  { id: 'favorites',   n: '04', label: 'Favorites',   intro: 'Gear and things I actually use.' },
-  { id: 'book',        n: '05', label: 'Book me',     intro: '' },
+  { id: 'creator',      n: '01', label: 'Content Creator', intro: creator.intro },
+  { id: 'photography',  n: '02', label: 'Photography',     intro: 'Concerts, cities and portraits, shot on assignment and for myself.' },
+  { id: 'work',         n: '03', label: 'Work',            intro: "Things I've built across data, AI and the web." },
+  { id: 'videos',       n: '04', label: 'Videos',          intro: 'Recaps, live streams and short films.' },
+  { id: 'favorites',    n: '05', label: 'Favorites',       intro: 'Gear and things I actually use.' },
+  { id: 'work-with-me', n: '06', label: 'Work with me',    intro: '' },
 ] as const
 
-export const intro = (id: (typeof chapters)[number]['id']) => chapters.find((c) => c.id === id)!.intro
+export type ChapterId = (typeof chapters)[number]['id']
+export const intro = (id: ChapterId) => chapters.find((c) => c.id === id)!.intro
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
 export const isDev = process.env.NODE_ENV !== 'production'

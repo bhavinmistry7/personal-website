@@ -6,7 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink:    '#0A0A0A',
+        ink:    '#0E0E0E',
         paper:  '#F2F2F0',
         chrome: {
           50:  '#F7F8F9',

@@ -10,7 +10,8 @@ import { PhotoColumn } from '../photography/PhotoColumn'
 import { WorkIndex } from '../WorkIndex'
 import { VideoCard } from '../VideoCard'
 import { Favorites } from '../Favorites'
-import { BookMe } from '../BookMe'
+import { WorkWithMe } from '../WorkWithMe'
+import { BrandWork } from '../BrandWork'
 import { HeroMotion } from './HeroMotion'
 import type { StoryData } from './types'
 
@@ -35,6 +36,15 @@ export default function Story({ data }: { data: StoryData }) {
     <MotionProvider>
       <HeroMotion />
       <CompactHeader name={profile.name} chapters={data.chapters} />
+
+      {data.creator && (
+        <Chapter
+          id="creator" n={n('creator')} label="Content Creator" intro={intro('creator')}
+          specs={[`${data.creator.items.length} brand videos`, 'Instagram · TikTok', 'NJ / NYC']}
+        >
+          <BrandWork items={data.creator.items} />
+        </Chapter>
+      )}
 
       {data.photography && (
         <Chapter id="photography" n={n('photography')} label="Photography" intro={intro('photography')} specs={data.photography.specs}>
@@ -70,7 +80,7 @@ export default function Story({ data }: { data: StoryData }) {
         </Chapter>
       )}
 
-      <BookMe n={n('book')} />
+      <WorkWithMe n={n('work-with-me')} />
     </MotionProvider>
   )
 }

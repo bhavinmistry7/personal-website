@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor:   '#0A0A0A',
+  themeColor:   '#0E0E0E',
   colorScheme:  'dark',
   viewportFit:  'cover',     // lets the hero run under the notch; safe-area padding keeps text clear
 }

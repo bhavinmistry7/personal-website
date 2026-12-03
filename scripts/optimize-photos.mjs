@@ -5,6 +5,8 @@
 //   node scripts/optimize-photos.mjs --prune    # sync with site.ts: build any newly referenced
 //                                               # photos, delete every photo site.ts doesn't use
 //
+//   node scripts/optimize-photos.mjs --prune --force   # also rebuild ones that exist (after editing TRANSFORMS)
+//
 // Only photos referenced in site.ts should be publicly served, so after changing
 // picks in site.ts, run with --prune. Originals are never touched.
 //
@@ -27,9 +29,17 @@ const MANIFEST  = path.join(ROOT, 'src', 'content', 'photos.generated.json')
 const SITE      = path.join(ROOT, 'src', 'content', 'site.ts')
 const LONG_EDGE = 2400
 
+// Per-photo edits applied here so originals stay untouched. Crop values are
+// fractions of the (EXIF-rotated) original: x/y = top-left corner, w/h = size.
+const TRANSFORMS = {
+  // Avatar: tight square on face + shoulders, eyes on the upper third, black & white
+  'me-portrait': { crop: { x: 0.255, y: 0.283, w: 0.55, square: true }, grayscale: true, longEdge: 640 },
+}
+
 const args   = process.argv.slice(2)
 const prune  = args.includes('--prune')
 const filter = args.find((a) => !a.startsWith('--'))
+const force  = args.includes('--force')
 
 const slugify = (file) =>
   path.parse(file).name.toLowerCase().replace(/-enhanced-nr$/, '').replace(/[^a-z0-9]+/g, '-')
@@ -52,16 +62,26 @@ const files = (await readdir(SRC_DIR))
   .filter((f) => {
     if (!used) return true
     const slug = slugify(f), m = manifest[slug]
-    return used.has(slug) && !(m && m.color && existing.has(`${slug}.jpg`))
+    return used.has(slug) && (force || !(m && m.color && existing.has(`${slug}.jpg`)))
   })
 
 for (const file of files) {
   const slug = slugify(file)
-  const input = sharp(path.join(SRC_DIR, file)).rotate() // respect EXIF orientation
+  const t = TRANSFORMS[slug] ?? {}
+  // respect EXIF orientation first, then crop in that orientation
+  let input = sharp(await sharp(path.join(SRC_DIR, file)).rotate().toBuffer())
+  if (t.crop) {
+    const { width: W, height: H } = await input.metadata()
+    const width  = Math.round(t.crop.w * W)
+    const height = t.crop.square ? width : Math.round(t.crop.h * H)
+    input = sharp(await input.extract({ left: Math.round(t.crop.x * W), top: Math.round(t.crop.y * H), width, height }).toBuffer())
+  }
+  if (t.grayscale) input = input.grayscale()
+  const edge = t.longEdge ?? LONG_EDGE
 
   const { data, info } = await input
     .clone()
-    .resize({ width: LONG_EDGE, height: LONG_EDGE, fit: 'inside', withoutEnlargement: true })
+    .resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true })
     .jpeg({ quality: 80, mozjpeg: true })
     .toBuffer({ resolveWithObject: true })
   await writeFile(path.join(OUT_DIR, `${slug}.jpg`), data)

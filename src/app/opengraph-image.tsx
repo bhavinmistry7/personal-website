@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { profile, links } from '@/content/site'
+import { profile, socials } from '@/content/site'
 
 export const alt = `${profile.name}: ${profile.title}`
 export const size = { width: 1200, height: 630 }
@@ -7,7 +7,7 @@ export const contentType = 'image/png'
 
 // Typographic share card: near-black field, uppercase name, spec-sheet corners.
 export default function OpengraphImage() {
-  const channels = links.filter((l) => l.href).map((l) => l.label).join('  ·  ')
+  const channels = [...socials.filter((l) => l.href).map((l) => l.label), 'Brand work', 'Partnerships'].join('  ·  ')
   const label = { fontSize: 18, letterSpacing: 2, color: 'rgba(242,242,240,0.5)', textTransform: 'uppercase' as const }
 
   return new ImageResponse(
@@ -16,7 +16,7 @@ export default function OpengraphImage() {
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
           padding: 56, color: '#F2F2F0',
-          background: 'radial-gradient(ellipse 70% 80% at 50% 45%, #262626 0%, #121212 50%, #0A0A0A 80%)',
+          background: 'radial-gradient(ellipse 70% 80% at 50% 45%, #262626 0%, #121212 50%, #0E0E0E 80%)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>

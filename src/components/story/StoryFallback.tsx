@@ -1,10 +1,10 @@
-import { booking, profile, links, visible } from '@/content/site'
+import { workWithMe, profile, socials, visible } from '@/content/site'
 import type { StoryData } from './types'
 
 /**
  * Static, server-rendered version of the story: same chapters, ids, headings,
- * copy and links, no motion and no photos. It is what no-JS visitors and
- * crawlers get, and what sits below the fold for the moment before the
+ * copy and links, no motion and no photos/videos. It is what no-JS visitors
+ * and crawlers get, and what sits below the fold for the moment before the
  * animated <Story> loads.
  */
 export function StoryFallback({ data }: { data: StoryData }) {
@@ -23,6 +23,22 @@ export function StoryFallback({ data }: { data: StoryData }) {
 
   return (
     <div className="bg-paper text-ink">
+      {data.creator && (
+        <section id="creator">
+          <Head id="creator" />
+          <ul className="space-y-3 px-4 pb-[20svh] md:px-6">
+            {data.creator.items.map((v) => (
+              <li key={v.id}>
+                <p className="label">{v.brand}{v.year ? `, ${v.year}` : ''}</p>
+                <p className="text-[14px] text-ink/70">
+                  {v.link ? <a href={v.link}>{v.title}</a> : v.title}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {data.photography && (
         <section id="photography">
           <Head id="photography" />
@@ -69,26 +85,30 @@ export function StoryFallback({ data }: { data: StoryData }) {
               <li key={f.id}><a href={f.href || undefined} rel="sponsored noopener noreferrer">{f.name}{f.brand ? `, ${f.brand}` : ''}</a></li>
             ))}
             {data.favorites.storefront && (
-              <li><a href={data.favorites.storefront.href || undefined}>Shop everything on ShopMy</a></li>
+              <li><a href={data.favorites.storefront.href || undefined} rel="sponsored noopener noreferrer">Shop everything on ShopMy</a></li>
             )}
           </ul>
           <p className="label px-4 pb-[20svh] pt-6 text-mute md:px-6">{data.favorites.disclosure}</p>
         </section>
       )}
 
-      <section id="book" className="bg-ink px-4 pb-12 pt-[24svh] text-paper md:px-6">
-        <h2 className="text-[clamp(2.75rem,12vw,13rem)] font-medium uppercase leading-[0.9] tracking-[-0.045em]">Book me</h2>
-        <p className="mt-6 max-w-[34ch] text-[15px] leading-snug text-white/65">{booking.pitch}</p>
-        <dl className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {booking.stats.map((s) => (
-            <div key={s.label}><dt className="label text-white/60">{s.label}</dt><dd className="mt-1 text-3xl font-medium">{s.value}</dd></div>
+      <section id="work-with-me" className="relative bg-ink px-4 pb-12 pt-[24svh] text-paper md:px-6">
+        <span id="book" aria-hidden className="absolute top-0" />
+        <h2 className="text-[clamp(2.75rem,12vw,13rem)] font-medium uppercase leading-[0.9] tracking-[-0.045em]">Work with me</h2>
+        <p className="mt-6 max-w-[36ch] text-[15px] leading-snug text-white/70">{workWithMe.pitch}</p>
+        <ol className="mt-10 space-y-6">
+          {workWithMe.offers.map((o) => (
+            <li key={o.title}>
+              <h3 className="text-2xl font-medium uppercase">{o.title}</h3>
+              <p className="mt-2 max-w-[40ch] text-[14px] text-white/70">{o.description}</p>
+            </li>
           ))}
-        </dl>
-        <a href={`mailto:${profile.email}?subject=${encodeURIComponent(booking.subject)}`} className="mt-10 inline-block underline">
-          {booking.cta}: {profile.email}
+        </ol>
+        <a href={`mailto:${profile.email}?subject=${encodeURIComponent(workWithMe.subject)}`} className="mt-10 inline-block underline">
+          {workWithMe.cta}: {profile.email}
         </a>
         <ul className="label mt-12 flex flex-wrap gap-4 text-white/60">
-          {visible(links).filter((l) => l.href).map((l) => <li key={l.id}><a href={l.href}>{l.label}</a></li>)}
+          {visible(socials).filter((l) => l.href).map((l) => <li key={l.id}><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </section>
     </div>
