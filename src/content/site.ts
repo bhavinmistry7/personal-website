@@ -72,7 +72,7 @@ export const profile = {
   title:       'Content Creator · Creative Director',             // used in page title + share card
   location:    'NJ / NYC',
   email:       'bhavinmistry198@gmail.com',
-  url:         'https://bhavinmistry.club',
+  url:         'https://www.bhavinmistry.club',   // primary host (bhavinmistry.club redirects here)
   description: 'Bhavin Mistry: content creator and creative director in NJ/NYC. Links, brand work, photography and partnerships.',
   avatar:      'me-portrait',  // black & white crop is set in scripts/optimize-photos.mjs → TRANSFORMS
 }
