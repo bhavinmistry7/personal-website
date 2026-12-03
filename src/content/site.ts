@@ -39,16 +39,14 @@ export type Project = {
   href:        string
 }
 
-export type BrandVideo = {
-  id:      string
-  brand:   string               // "Nike"
-  title:   string               // short caption
-  file:    string               // slug in /public/videos ('' = not added yet)
-  poster?: string               // optional photo slug to use instead of the auto-generated poster
-  year?:   string
-  link?:   string               // optional link to the live campaign/post
-  audio?:  boolean              // keep the audio track when encoding (default: stripped)
-  draft?:  boolean
+export type CreatorVideo = {
+  id:     string                // stable slug: names the files in /public/videos
+  file:   string                // source path, relative to the videos folder (see scripts/optimize-videos.mjs)
+  title:  string
+  brand?: string                // set → shown in the "Brand partnerships" row + listed under Work with me
+  year?:  string
+  link?:  string                // optional link to the live post / campaign
+  draft?: boolean
 }
 
 export type Video =
@@ -100,16 +98,32 @@ export const links: LinkItem[] = [
 export const linkDisclosure = 'Some links are affiliate links. I may earn a commission.'
 
 // ── 01 CONTENT CREATOR ───────────────────────────────────────────────────────
+// Videos: put the source in the videos folder, add an entry, run `npm run videos`.
+// Entries with `brand` go in the "Brand partnerships" row, the rest in "Selected work".
+// TODO(Bhavin): titles and years are drafts (cleaned-up filenames); rewrite them.
 export const creator = {
   // TODO(Bhavin): draft copy, rewrite in your voice
-  intro: 'I make short-form content about style, food and life between New Jersey and New York, and partner with brands that fit how I actually live.',
-  // Brand-deal videos. TODO(Bhavin): add MP4s to /originals/videos, set `file` to the filename (without .mp4), run `npm run videos`.
-  brandWork: [
-    { id: 'bw-draft-1', brand: 'Brand one',   title: 'Launch campaign, 30s',  file: '', year: '2026', draft: true },
-    { id: 'bw-draft-2', brand: 'Brand two',   title: 'Product review',        file: '', year: '2026', draft: true },
-    { id: 'bw-draft-3', brand: 'Brand three', title: 'Restaurant feature',    file: '', year: '2025', draft: true },
-  ] as BrandVideo[],
+  intro: 'I make short-form videos about money, school, birthdays and everyday life in NJ/NYC, and partner with brands that fit how I actually live.',
+  videos: [
+    { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },
+    { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },
+    { id: 'invest-1000',    title: 'Investing $1,000',              year: '2026', file: 'invest $1000.mp4' },
+    { id: 'gpa-journey',    title: 'My GPA journey',                year: '2026', file: 'gpa journey video.mp4' },
+    { id: 'bday-cost',      title: 'What a birthday party costs',   year: '2026', file: 'bday party cost video.mp4' },
+    { id: 'thanksgiving',   title: 'Thanksgiving, grateful',        year: '2026', file: 'horizontal professional content/thanksgiving 2026 - song b color.mp4' },  // vertical despite the folder name
+    // horizontal videos (each spans two grid columns; keep them together so rows fill cleanly)
+    { id: 'bday-night',     title: 'Birthday night recap',          year: '2026', file: 'bday videp.mp4' },
+    { id: 'summer-therapy', title: 'Summer therapy, a short film',  year: '2026', file: 'C2588.mp4' },
+    { id: 'club-sattva',    title: 'Club Sattva, event recap',      year: '2026', file: 'horizontal professional content/sattva recap color.mov' },
+  ] as CreatorVideo[],
 }
+
+/** Brands I've worked with, from the videos above (shown under Work with me). */
+export const brandsWorkedWith = [...new Set(creator.videos.filter((v) => v.brand && !v.draft).map((v) => v.brand!))]
+/** "Worked with Quince and Old Spice" (empty when there are no brand videos). */
+export const workedWith = brandsWorkedWith.length
+  ? `Worked with ${new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(brandsWorkedWith)}`
+  : ''
 
 // ── 02 PHOTOGRAPHY ───────────────────────────────────────────────────────────
 // TODO(Bhavin): provisional selection. Pick sets + frames from the contact sheet.

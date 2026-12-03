@@ -1,34 +1,37 @@
 import { trackClick } from '@/lib/track'
-import { workWithMe, profile, socials, visible, isDev } from '@/content/site'
-import { MaskReveal } from './MaskReveal'
+import { workWithMe, workedWith, profile, socials, visible, isDev } from '@/content/site'
+import { MaskReveal, SeenContext } from './MaskReveal'
 import { ArrowUpRight } from './Icons'
 
 /**
  * Dark outro: brand partnerships + creative direction, creator stats, mailto
  * CTA, footer. `#book` (the old anchor) is kept as an alias at the top.
+ * The <header> geometry is mirrored exactly by StoryFallback (swap anchoring).
  */
-export function WorkWithMe({ n }: { n: string }) {
+export function WorkWithMe({ n, seen }: { n: string; seen?: boolean }) {
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(workWithMe.subject)}`
   const year = new Date().getFullYear()
   // Stats with no value yet: shown as TODO in dev, hidden in production
   const stats = workWithMe.stats.filter((s) => isDev || s.value)
 
   return (
+    <SeenContext.Provider value={!!seen}>
     <section id="work-with-me" data-tone="dark" aria-labelledby="work-with-me-title" className="relative bg-ink text-paper">
       <span id="book" aria-hidden className="absolute top-0" />
-      <div className="px-4 pb-8 pt-[22svh] md:px-6 md:pt-[26svh]">
+      <header className="px-4 pt-[22svh] md:px-6 md:pt-[26svh]">
         <div className="label flex justify-between border-t border-white/20 pt-2 text-white/60">
           <span>{n}</span>
           <span>Partnerships</span>
         </div>
-
         <MaskReveal as="h2" className="mt-3 text-[clamp(2.75rem,12vw,13rem)] font-medium uppercase leading-[0.9] tracking-[-0.045em]">
           <span id="work-with-me-title">Work with me</span>
         </MaskReveal>
         <MaskReveal as="p" delay={0.12} className="mt-6 max-w-[36ch] text-[15px] leading-snug text-white/70 md:text-[17px]">
           {workWithMe.pitch}
         </MaskReveal>
-
+        {workedWith && <p className="label mt-5 text-white/60">{workedWith}</p>}
+      </header>
+      <div className="px-4 pb-8 md:px-6">
         {/* What I do */}
         <ol className="mt-[10svh] border-t border-white/20">
           {workWithMe.offers.map((o, i) => (
@@ -85,5 +88,6 @@ export function WorkWithMe({ n }: { n: string }) {
         </footer>
       </div>
     </section>
+    </SeenContext.Provider>
   )
 }

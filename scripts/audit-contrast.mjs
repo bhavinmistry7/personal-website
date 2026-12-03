@@ -29,6 +29,9 @@ const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.0
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const page = await browser.newPage({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+// Freeze video at its poster/first frame: a playing video changes between the
+// with-text and without-text screenshots and would pollute the glyph mask.
+await page.addInitScript(() => { HTMLMediaElement.prototype.play = function () { return Promise.resolve() } })
 await page.goto(BASE, { waitUntil: 'networkidle' })
 // The animated story loads after first paint; audit the real thing, not the fallback
 await page.waitForFunction(() => document.documentElement.dataset.storyReady === 'true', null, { timeout: 20000 })

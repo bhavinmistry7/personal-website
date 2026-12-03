@@ -1,19 +1,17 @@
 import manifest from '@/content/videos.generated.json'
 
 export type VideoMedia = {
-  src:      string   // /videos/<slug>.mp4
-  poster:   string   // /videos/<slug>.jpg
-  width:    number
-  height:   number
-  color:    string   // dominant colour of the poster, shown while loading
-  duration: number
-  bytes:    number
-  audio:    boolean
+  file:        string                        // source path it was built from
+  orientation: 'vertical' | 'horizontal'
+  color:       string                        // dominant colour of the poster, shown while loading
+  poster:      string                        // /videos/<id>.jpg
+  preview:     { src: string; width: number; height: number; bytes: number }          // 8s, muted, loops in the grid
+  full:        { src: string; width: number; height: number; bytes: number; duration: number; audio: boolean }  // lightbox only
 }
 
 const videos = manifest as Record<string, VideoMedia>
 
-/** Look up an encoded brand video by slug, or null if it hasn't been built yet. */
-export function videoMedia(slug: string): VideoMedia | null {
-  return videos[slug] ?? null
+/** Encoded media for a creator video id, or null if `npm run videos` hasn't built it. */
+export function videoMedia(id: string): VideoMedia | null {
+  return videos[id] ?? null
 }

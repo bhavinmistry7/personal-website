@@ -1,5 +1,6 @@
 'use client'
 
+import { createContext, useContext } from 'react'
 import { m, type Variants } from 'framer-motion'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -10,6 +11,12 @@ const line: Variants = {
 }
 
 const tags = { h2: m.h2, h3: m.h3, div: m.div, p: m.p }
+
+/**
+ * True inside a chapter the visitor already saw in the static fallback: its
+ * titles render in place instead of re-animating when the Story swaps in.
+ */
+export const SeenContext = createContext(false)
 
 /**
  * Line-mask reveal: text rises from behind a clipped edge once it enters view.
@@ -29,11 +36,12 @@ export function MaskReveal({
   className?: string
   delay?: number
 }) {
+  const seen = useContext(SeenContext)
   const Tag = tags[as]
   return (
     <Tag
       className={`overflow-hidden pb-[0.04em] ${className ?? ''}`}
-      initial="hidden"
+      initial={seen ? false : 'hidden'}
       whileInView="shown"
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
     >

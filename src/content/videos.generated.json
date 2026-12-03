@@ -1,1 +1,182 @@
-{}
+{
+  "quince-fall": {
+    "file": "copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV",
+    "orientation": "vertical",
+    "color": "#b89878",
+    "poster": "/videos/quince-fall.jpg",
+    "preview": {
+      "src": "/videos/quince-fall-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 599483
+    },
+    "full": {
+      "src": "/videos/quince-fall.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 10958159,
+      "duration": 38.8,
+      "audio": true
+    }
+  },
+  "old-spice": {
+    "file": "copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV",
+    "orientation": "vertical",
+    "color": "#383838",
+    "poster": "/videos/old-spice.jpg",
+    "preview": {
+      "src": "/videos/old-spice-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 896768
+    },
+    "full": {
+      "src": "/videos/old-spice.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 13854864,
+      "duration": 41.6,
+      "audio": true
+    }
+  },
+  "invest-1000": {
+    "file": "invest $1000.mp4",
+    "orientation": "vertical",
+    "color": "#584858",
+    "poster": "/videos/invest-1000.jpg",
+    "preview": {
+      "src": "/videos/invest-1000-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 943528
+    },
+    "full": {
+      "src": "/videos/invest-1000.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 14874051,
+      "duration": 47.8,
+      "audio": true
+    }
+  },
+  "gpa-journey": {
+    "file": "gpa journey video.mp4",
+    "orientation": "vertical",
+    "color": "#a89888",
+    "poster": "/videos/gpa-journey.jpg",
+    "preview": {
+      "src": "/videos/gpa-journey-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 707229
+    },
+    "full": {
+      "src": "/videos/gpa-journey.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 15078035,
+      "duration": 58.4,
+      "audio": true
+    }
+  },
+  "bday-cost": {
+    "file": "bday party cost video.mp4",
+    "orientation": "vertical",
+    "color": "#b8a888",
+    "poster": "/videos/bday-cost.jpg",
+    "preview": {
+      "src": "/videos/bday-cost-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 689013
+    },
+    "full": {
+      "src": "/videos/bday-cost.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 14250332,
+      "duration": 70.7,
+      "audio": true
+    }
+  },
+  "thanksgiving": {
+    "file": "horizontal professional content/thanksgiving 2026 - song b color.mp4",
+    "orientation": "vertical",
+    "color": "#181818",
+    "poster": "/videos/thanksgiving.jpg",
+    "preview": {
+      "src": "/videos/thanksgiving-preview.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 560716
+    },
+    "full": {
+      "src": "/videos/thanksgiving.mp4",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 13225872,
+      "duration": 45.5,
+      "audio": true
+    }
+  },
+  "bday-night": {
+    "file": "bday videp.mp4",
+    "orientation": "horizontal",
+    "color": "#080808",
+    "poster": "/videos/bday-night.jpg",
+    "preview": {
+      "src": "/videos/bday-night-preview.mp4",
+      "width": 720,
+      "height": 406,
+      "bytes": 379138
+    },
+    "full": {
+      "src": "/videos/bday-night.mp4",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 10130923,
+      "duration": 29.6,
+      "audio": true
+    }
+  },
+  "summer-therapy": {
+    "file": "C2588.mp4",
+    "orientation": "horizontal",
+    "color": "#384848",
+    "poster": "/videos/summer-therapy.jpg",
+    "preview": {
+      "src": "/videos/summer-therapy-preview.mp4",
+      "width": 720,
+      "height": 406,
+      "bytes": 289390
+    },
+    "full": {
+      "src": "/videos/summer-therapy.mp4",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 8920789,
+      "duration": 43.2,
+      "audio": true
+    }
+  },
+  "club-sattva": {
+    "file": "horizontal professional content/sattva recap color.mov",
+    "orientation": "horizontal",
+    "color": "#081838",
+    "poster": "/videos/club-sattva.jpg",
+    "preview": {
+      "src": "/videos/club-sattva-preview.mp4",
+      "width": 720,
+      "height": 540,
+      "bytes": 886410
+    },
+    "full": {
+      "src": "/videos/club-sattva.mp4",
+      "width": 1440,
+      "height": 1080,
+      "bytes": 14768431,
+      "duration": 35,
+      "audio": true
+    }
+  }
+}

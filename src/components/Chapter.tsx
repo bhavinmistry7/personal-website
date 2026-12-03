@@ -1,4 +1,4 @@
-import { MaskReveal } from './MaskReveal'
+import { MaskReveal, SeenContext } from './MaskReveal'
 
 type Tone = 'light' | 'dark'
 
@@ -19,6 +19,7 @@ export function Chapter({
   specs,
   tone = 'light',
   className,
+  seen,
   children,
 }: {
   id:         string
@@ -29,11 +30,13 @@ export function Chapter({
   specs:      [string, string, string]   // top-right, bottom-left, bottom-right
   tone?:      Tone
   className?: string
+  seen?:      boolean                    // already shown in the static fallback: don't re-animate titles
   children:   React.ReactNode
 }) {
   const dark = tone === 'dark'
 
   return (
+    <SeenContext.Provider value={!!seen}>
     <section
       id={id}
       data-tone={tone}
@@ -78,5 +81,6 @@ export function Chapter({
         </div>
       </div>
     </section>
+    </SeenContext.Provider>
   )
 }

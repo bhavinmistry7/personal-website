@@ -13,6 +13,11 @@ import { useReducedMotion, useScroll } from 'framer-motion'
  *
  * Depth: progress 0 → 1 as the story panel rises from the bottom of the viewport
  * to the top; the links dim and recede slightly.
+ *
+ * No jump when this loads mid-scroll: pinning (and the depth effect) only
+ * switches on while the visitor is in the range where pinned and unpinned look
+ * identical (scrollY ≤ hero height − viewport). If they have already scrolled
+ * past it, the hero keeps scrolling normally until they come back up.
  */
 export function HeroMotion() {
   const reduced = useReducedMotion()
@@ -25,16 +30,22 @@ export function HeroMotion() {
     const story   = document.getElementById('story')
     if (!hero || !content || !shade || !story) return
 
-    const pin = () => {
+    let pinned = false
+    const slack = () => Math.max(0, hero.offsetHeight - window.innerHeight)   // scroll range before the hero's bottom reaches the viewport's
+    const setTop = () => { hero.style.top = `${-slack()}px` }
+    const tryPin = () => {
+      if (pinned || window.scrollY > slack() + 1) return
+      pinned = true
       hero.style.position = 'sticky'
-      hero.style.top = `${Math.min(0, window.innerHeight - hero.offsetHeight)}px`
+      setTop()
     }
-    pin()
-    const ro = new ResizeObserver(pin)
+    const ro = new ResizeObserver(() => { if (pinned) setTop() })
     ro.observe(hero)
-    window.addEventListener('resize', pin)
+    window.addEventListener('resize', setTop)
 
     const apply = () => {
+      tryPin()
+      if (!pinned) return
       const vh = window.innerHeight || 800
       const p = Math.min(Math.max((vh - story.getBoundingClientRect().top) / vh, 0), 1)
       shade.style.opacity = String(0.7 * p)
@@ -46,7 +57,7 @@ export function HeroMotion() {
     return () => {
       unsubscribe()
       ro.disconnect()
-      window.removeEventListener('resize', pin)
+      window.removeEventListener('resize', setTop)
       hero.style.position = hero.style.top = content.style.transform = shade.style.opacity = ''
     }
   }, [reduced, scrollY])
