@@ -12,9 +12,11 @@ const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 
 const title = `${profile.name} · ${profile.title}`
 
 // Umami Cloud (link-click analytics). Off unless a website ID is configured.
-// Only counts visits on the production domain unless overridden.
-const umamiId      = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
-const umamiDomains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS ?? new URL(profile.url).host
+// Counts only the production hosts (www + bare domain) unless overridden, so
+// previews and localhost are never tracked.
+const umamiId   = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
+const host      = new URL(profile.url).host
+const umamiDomains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS ?? [host, host.replace(/^www\./, '')].join(',')
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),

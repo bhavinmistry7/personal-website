@@ -53,7 +53,7 @@ export const profile = {
   title:       'Technology Consultant · Creative Director',
   location:    'NJ / NY',
   email:       'bhavinmistry198@gmail.com',
-  url:         'https://bhavinmistry.club',
+  url:         'https://www.bhavinmistry.club',   // primary host (bhavinmistry.club redirects here)
   description: 'Bhavin Mistry: technology consultant and creative director. Photography, projects, videos and favorites, all in one place.',
   heroPhoto:   'dsc01423',    // TODO(Bhavin): confirm hero image
 }
