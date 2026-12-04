@@ -20,7 +20,7 @@ const umamiDomains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS ?? [host, host.replac
 
 // Share image (src/app/og.png/route.tsx). Bump OG_VERSION whenever it changes:
 // iMessage, Instagram, X etc. cache by URL, so a new ?v= makes them re-fetch.
-const OG_VERSION = '2'
+const OG_VERSION = '3'
 const ogImage = {
   url:    `${profile.url}/og.png?v=${OG_VERSION}`,   // absolute: https://www.bhavinmistry.club/og.png?v=…
   width:  1200,
