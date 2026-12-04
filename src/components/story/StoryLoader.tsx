@@ -14,7 +14,7 @@ type StoryComponent = ComponentType<{ data: StoryData; swap: SwapState }>
  *  - seen:   every section that has entered the viewport (their titles must
  *    not re-animate after the swap).
  */
-function captureSwapState(): SwapState {
+function captureSwapState(userScrolled: boolean): SwapState {
   const line = Math.round(window.innerHeight * 0.3)
   const sections = [...document.querySelectorAll<HTMLElement>('#story section[id]')]
   let anchor: SwapState['anchor'] = null
@@ -26,7 +26,13 @@ function captureSwapState(): SwapState {
       anchor = { id: s.id, offset: line - r.top, line, headerH: s.querySelector('header')?.offsetHeight ?? 0, sectionH: r.height }
     }
   }
-  return { anchor, seen }
+  // Deep link (/#projects, /#book …): the browser's smooth scroll toward the
+  // fallback's position may still be running, and that position is wrong once
+  // the real chapters are in. Story re-targets it, unless the visitor has
+  // already started scrolling on their own.
+  const id = decodeURIComponent(window.location.hash.slice(1))
+  const hash = id && !userScrolled && document.getElementById(id) ? id : null
+  return { anchor, seen, hash }
 }
 
 /**
@@ -40,8 +46,12 @@ export function StoryLoader({ data, children }: { data: StoryData; children: Rea
 
   useEffect(() => {
     let cancelled = false
+    let userScrolled = false
+    const input = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+    const onInput = () => { userScrolled = true }
+    input.forEach((t) => window.addEventListener(t, onInput, { passive: true, once: true }))
     const load = () => import('./Story').then((mod) => {
-      if (!cancelled) setStory({ Story: mod.default, swap: captureSwapState() })
+      if (!cancelled) setStory({ Story: mod.default, swap: captureSwapState(userScrolled) })
     })
     // 1.5s timeout caps the idle wait on busy devices
     const idle = () =>
@@ -51,6 +61,7 @@ export function StoryLoader({ data, children }: { data: StoryData; children: Rea
     return () => {
       cancelled = true
       window.removeEventListener('load', idle)
+      input.forEach((t) => window.removeEventListener(t, onInput))
     }
   }, [])
 

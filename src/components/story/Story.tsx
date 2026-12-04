@@ -32,6 +32,15 @@ export default function Story({ data, swap }: { data: StoryData; swap: SwapState
   // their body with the same thing, and the fallback body is much shorter, so a
   // proportional mapping would throw the visitor deep into the real chapter.
   useLayoutEffect(() => {
+    // Deep link the visitor hasn't scrolled away from: land on its target in
+    // the real layout (an instant scroll also cancels the browser's smooth
+    // scroll that was still heading for the fallback's position).
+    const target = swap.hash ? document.getElementById(swap.hash) : null
+    if (target) {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - pad), behavior: 'instant' as ScrollBehavior })
+      return
+    }
     const a = swap.anchor
     if (!a) return
     const sec = document.getElementById(a.id)
@@ -69,9 +78,9 @@ export default function Story({ data, swap }: { data: StoryData; swap: SwapState
         </Chapter>
       )}
 
-      {data.work.length > 0 && (
-        <Chapter id="work" n={n('work')} label="Work" intro={intro('work')} specs={[`${data.work.length} projects`, 'Data · AI · Web', 'GitHub ↗']} seen={seen('work')}>
-          <WorkIndex projects={data.work} />
+      {data.projects.length > 0 && (
+        <Chapter id="projects" aliases={['work']} n={n('projects')} label="Projects" intro={intro('projects')} specs={[`${data.projects.length} projects`, 'Data · AI · Web', 'GitHub ↗']} seen={seen('projects')}>
+          <WorkIndex projects={data.projects} n={n('projects')} />
         </Chapter>
       )}
 
@@ -80,7 +89,7 @@ export default function Story({ data, swap }: { data: StoryData; swap: SwapState
           id="favorites" n={n('favorites')} label="Favorites" intro={intro('favorites')} seen={seen('favorites')}
           specs={[data.favorites.items.length ? `${data.favorites.items.length} picks` : 'Storefront', 'via ShopMy', 'Affiliate links']}
         >
-          <Favorites items={data.favorites.items} storefront={data.favorites.storefront} disclosure={data.favorites.disclosure} />
+          <Favorites items={data.favorites.items} storefront={data.favorites.storefront} disclosure={data.favorites.disclosure} n={n('favorites')} />
         </Chapter>
       )}
 

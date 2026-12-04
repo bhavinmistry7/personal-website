@@ -10,10 +10,12 @@ export function Favorites({
   items,
   storefront,
   disclosure,
+  n,
 }: {
   items:      (Favorite & { photo: Photo | null })[]
   storefront: LinkItem | null
   disclosure: string
+  n:          string
 }) {
   return (
     <div className="px-4 pb-[24svh] md:px-6">
@@ -35,7 +37,7 @@ export function Favorites({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt={item.name} loading="lazy" className="h-full w-full object-contain p-6" />
                   )}
-                  <span className="label absolute left-2 top-2 text-ink/50">04.{i + 1}</span>
+                  <span className="label absolute left-2 top-2 text-ink/50">{n}.{i + 1}</span>
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-3">
                   <div>

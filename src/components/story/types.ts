@@ -12,7 +12,7 @@ export type StoryData = {
     caption: string
     specs:   [string, string, string]
   } | null
-  work:      Project[]
+  projects:  Project[]
   favorites: {
     items:      (Favorite & { photo: Photo | null })[]
     storefront: LinkItem | null
@@ -27,4 +27,5 @@ export type StoryData = {
 export type SwapState = {
   anchor: { id: string; offset: number; line: number; headerH: number; sectionH: number } | null  // section under the reading line; offset = line's distance into it
   seen:   string[]                                                                   // sections already on screen (titles stay revealed)
+  hash:   string | null                                                              // arrived on /#id and hasn't scrolled yet → land on that id after the swap
 }

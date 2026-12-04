@@ -65,11 +65,12 @@ export function StoryFallback({ data }: { data: StoryData }) {
         </section>
       )}
 
-      {data.work.length > 0 && (
-        <section id="work">
-          <Head id="work" />
+      {data.projects.length > 0 && (
+        <section id="projects" className="relative">
+          <span id="work" aria-hidden className="absolute top-0" />
+          <Head id="projects" />
           <ol className="px-4 pb-[20svh] md:px-6">
-            {data.work.map((p) => (
+            {data.projects.map((p) => (
               <li key={p.id} className="border-t border-ink/15 py-8">
                 <a href={p.href} className="text-[clamp(2rem,7vw,5.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em]">{p.title}</a>
                 <p className="mt-4 max-w-[38ch] text-[14px] leading-snug text-ink/65">{p.description}</p>

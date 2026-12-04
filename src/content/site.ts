@@ -99,17 +99,16 @@ export const linkDisclosure = 'Some links are affiliate links. I may earn a comm
 export const creator = {
   intro: 'I make videos about money, school, and what it actually costs to live well in NJ/NYC. Real numbers, no fluff.',
   videos: [
-    // TODO(Bhavin): title + year are drafts (cleaned-up filenames) on every line marked TODO
-    { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },  // TODO(Bhavin)
-    { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },  // TODO(Bhavin)
-    { id: 'invest-1000',    title: 'Investing $1,000',              year: '2026', file: 'invest $1000.mp4' },           // TODO(Bhavin)
-    { id: 'gpa-journey',    title: 'My GPA journey',                year: '2026', file: 'gpa journey video.mp4' },      // TODO(Bhavin)
-    { id: 'bday-cost',      title: 'What a birthday party costs',   year: '2026', file: 'bday party cost video.mp4' },  // TODO(Bhavin)
+    { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },
+    { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },
+    { id: 'invest-1000',    title: 'Investing $1,000',              year: '2026', file: 'invest $1000.mp4' },
+    { id: 'gpa-journey',    title: 'My GPA journey',                year: '2026', file: 'gpa journey video.mp4' },
+    { id: 'bday-cost',      title: 'What a birthday party costs',   year: '2026', file: 'bday party cost video.mp4' },
     { id: 'thanksgiving',   title: 'Thanksgiving, grateful',        year: '2026', file: 'horizontal professional content/thanksgiving 2026 - song b color.mp4' },  // vertical despite the folder name
     // horizontal videos (each spans two grid columns; keep them together so rows fill cleanly)
     { id: 'bday-night',     title: 'Birthday night recap',          year: '2026', file: 'bday videp.mp4' },
     { id: 'summer-therapy', title: 'Summer therapy, a short film',  year: '2026', file: 'C2588.mp4' },
-    { id: 'club-sattva',    title: 'Club Sattva, event recap',      year: '2026', file: 'horizontal professional content/sattva recap color.mov' },  // TODO(Bhavin)
+    { id: 'club-sattva',    title: 'Club Sattva, event recap',      year: '2026', file: 'horizontal professional content/sattva recap color.mov' },
   ] as CreatorVideo[],
 }
 
@@ -136,8 +135,8 @@ export const photography = {
   ] satisfies PhotoSet[],
 }
 
-// ── 03 WORK ──────────────────────────────────────────────────────────────────
-export const work: Project[] = [
+// ── 03 PROJECTS ──────────────────────────────────────────────────────────────
+export const projects: Project[] = [
   {
     id:          'footy',
     title:       'Footy',
@@ -189,11 +188,11 @@ export const workWithMe = {
 
 // ── CHAPTER INDEX (header + anchors) ─────────────────────────────────────────
 // Numbers are assigned automatically from the chapters that are actually shown.
-// TODO(Bhavin): Photography, Work and Favorites intros are draft copy. Rewrite in your voice.
+// TODO(Bhavin): Photography, Projects and Favorites intros are draft copy. Rewrite in your voice.
 export const chapters = [
   { id: 'creator',      n: '01', label: 'Content Creator', intro: creator.intro },
   { id: 'photography',  n: '02', label: 'Photography',     intro: 'Concerts, cities and portraits, shot on assignment and for myself.' },
-  { id: 'work',         n: '03', label: 'Work',            intro: "Things I've built across data, AI and the web." },
+  { id: 'projects',     n: '03', label: 'Projects',        intro: "Things I've built across data, AI and the web." },
   { id: 'favorites',    n: '04', label: 'Favorites',       intro: 'Gear and things I actually use.' },
   { id: 'work-with-me', n: '05', label: 'Work with me',    intro: '' },
 ] as const

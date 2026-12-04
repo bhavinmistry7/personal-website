@@ -1,5 +1,5 @@
 import {
-  chapters, creator, photography, work, favorites,
+  chapters, creator, photography, projects, favorites,
   visible, isDev, intro,
 } from '@/content/site'
 import { photo } from '@/lib/photos'
@@ -37,7 +37,7 @@ function storyData(): StoryData {
   const has: Record<string, boolean> = {
     creator:     built.length > 0,
     photography: sets.length > 0,
-    work:        work.length > 0,
+    projects:    projects.length > 0,
     favorites:   picks.length > 0 || !!store,
     'work-with-me': true,
   }
@@ -55,7 +55,7 @@ function storyData(): StoryData {
           specs:   [`${sets.length} sets`, `${frames} frames`, `${years[0]}–${years[years.length - 1]}`],
         }
       : null,
-    work,
+    projects,
     favorites: has.favorites ? { items: picks, storefront: store, disclosure: favorites.disclosure } : null,
   }
 }

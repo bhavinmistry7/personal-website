@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   // Old multi-page URLs land on the matching chapter
   async redirects() {
     return [
-      { source: '/work',    destination: '/#work',        permanent: true },
+      { source: '/work',    destination: '/#projects',    permanent: true },
       { source: '/media',   destination: '/#photography', permanent: true },
       { source: '/vault',   destination: '/#favorites',   permanent: true },
       { source: '/contact', destination: '/#work-with-me', permanent: true },
