@@ -41,7 +41,7 @@ await page.evaluate(() => document.querySelectorAll('nextjs-portal').forEach((e)
 await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important} [data-measuring],[data-measuring] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}' })
 
 const SELECTORS = {
-  hero:   '#top h1, #top p, #top h2, #top a.label, #top ol a span',
+  hero:   '#top h1, #top p, #top h2, #top ol a span, #top > a',
   corner: 'section[id] > div[aria-hidden] .label',
   header: 'header nav a, header nav .label',
   outro:  '#work-with-me .label, #work-with-me dt, #work-with-me p, #work-with-me h3',

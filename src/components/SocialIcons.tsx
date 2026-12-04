@@ -22,7 +22,7 @@ export function SocialIcons({ placement = 'hero-icons', className = '' }: { plac
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.handle ? `${s.label} ${s.handle}` : s.label}
-              className="flex h-11 w-11 items-center justify-center text-white/85 transition-colors duration-200 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center text-ink/85 transition-colors duration-200 hover:text-ink"
             >
               <Icon />
             </a>

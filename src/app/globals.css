@@ -4,7 +4,8 @@
 
 @layer base {
   html {
-    background: #0e0e0e;               /* overscroll at top/bottom stays dark */
+    /* overscroll colour: paper above the link page, ink below the dark outro (hard stop, not a visible gradient) */
+    background: linear-gradient(#f2f2f0 50%, #0e0e0e 50%);
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 3rem;          /* anchors clear the compact header */
