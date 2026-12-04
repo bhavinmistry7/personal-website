@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Inter_Tight, Newsreader } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { profile } from '@/content/site'
 import './globals.css'
 
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
+// Geist / Geist Mono are only used below the first screen: no preload, so they don't compete with the avatar (LCP)
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap', preload: false })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false })
+// First screen (link page): Inter Tight for everything, Newsreader for the name only
+const tight = Inter_Tight({ subsets: ['latin'], weight: ['400'], variable: '--font-tight', display: 'swap' })   // one weight: smallest file (LCP)
+const serif = Newsreader({ subsets: ['latin'], weight: ['400'], style: ['normal'], variable: '--font-serif', display: 'swap' })
 
 const title = `${profile.name} · ${profile.title}`
 
@@ -20,7 +24,7 @@ const umamiDomains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS ?? [host, host.replac
 
 // Share image (src/app/og.png/route.tsx). Bump OG_VERSION whenever it changes:
 // iMessage, Instagram, X etc. cache by URL, so a new ?v= makes them re-fetch.
-const OG_VERSION = '3'
+const OG_VERSION = '4'
 const ogImage = {
   url:    `${profile.url}/og.png?v=${OG_VERSION}`,   // absolute: https://www.bhavinmistry.club/og.png?v=…
   width:  1200,
@@ -52,14 +56,14 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor:   '#0E0E0E',
-  colorScheme:  'dark',
+  themeColor:   '#F2F2F0',   // browser chrome matches the paper link page
+  colorScheme:  'light',
   viewportFit:  'cover',     // lets the hero run under the notch; safe-area padding keeps text clear
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${tight.variable} ${serif.variable}`}>
       <body>
         {children}
         <Analytics />       {/* page views (Vercel, free on Hobby) */}

@@ -19,6 +19,8 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        tight: ['var(--font-tight)', 'system-ui', 'sans-serif'],          // link page
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],                  // link page: name only
       },
       fontSize: {
         // The 10–11px uppercase "spec sheet" voice used for almost everything

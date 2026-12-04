@@ -9,7 +9,7 @@ import { profile } from '@/content/site'
 export const dynamic = 'force-static'
 
 const OG_SIZE = { width: 1200, height: 630 }
-const AV = 200 / 440   // OG avatar zoom: 440px of the 640px avatar → 200px circle
+const AV = 200 / 401   // OG avatar zoom: 401px of the 640px avatar → 200px circle
 
 export async function GET() {
   const root = process.cwd()
@@ -31,13 +31,13 @@ export async function GET() {
         }}
       >
         {/* Tighter crop than the site avatar so the face reads at iMessage size (~300px wide):
-            the 640px avatar's region (110, 50, 440×440) fills the 200px circle. */}
+            the 640px avatar's region (120, 0, 401×401), centred on the face, fills the 200px circle. */}
         <div style={{ display: 'flex', width: 200, height: 200, borderRadius: 100, overflow: 'hidden', position: 'relative' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={avatarSrc} alt=""
             width={AV * 640} height={AV * 640}
-            style={{ position: 'absolute', left: -110 * AV, top: -50 * AV }}
+            style={{ position: 'absolute', left: -120 * AV, top: 0 }}
           />
         </div>
         <div style={{ marginTop: 36, fontFamily: 'Geist', fontWeight: 500, fontSize: 56, letterSpacing: -1.4, lineHeight: 1, color: '#F2F2F0' }}>

@@ -32,8 +32,8 @@ const LONG_EDGE = 2400
 // Per-photo edits applied here so originals stay untouched. Crop values are
 // fractions of the (EXIF-rotated) original: x/y = top-left corner, w/h = size.
 const TRANSFORMS = {
-  // Avatar: colour, square on face + shoulders + some sweater/background; face centred, slightly high
-  'me-portrait': { crop: { x: 0.17, y: 0.198, w: 0.72, square: true }, longEdge: 640 },
+  // Avatar: colour, square; little ceiling above the head, shoulders + sweater down to just above the hands
+  'me-portrait': { crop: { x: 0.135, y: 0.252, w: 0.79, square: true }, longEdge: 640 },
 }
 
 const args   = process.argv.slice(2)

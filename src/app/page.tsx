@@ -74,7 +74,7 @@ export default function HomePage() {
 
       {/* Opaque panel that slides up over the pinned hero. Static story is
           server-rendered; the animated one replaces it after first paint. */}
-      <div id="story" className="relative z-10 shadow-[0_-30px_60px_-20px_rgba(0,0,0,0.6)]">
+      <div id="story" className="relative z-10 shadow-[0_-1px_0_rgba(14,14,14,0.14)]">
         <StoryLoader data={data}>
           <StoryFallback data={data} />
         </StoryLoader>
