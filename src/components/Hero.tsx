@@ -53,7 +53,7 @@ export function Hero() {
         </span>
 
         <h1 className="mt-3 text-name font-medium uppercase">{profile.name}</h1>
-        <p className="mt-1 text-center text-[10.5px] uppercase tracking-[0.08em] text-white/75">{profile.bio}</p>
+        <p className="mt-1 text-center text-[13px] tracking-[0.01em] text-white/75">{profile.bio}</p>
 
         <SocialIcons className="mt-1" />
 
@@ -65,7 +65,7 @@ export function Hero() {
           href={`#${chapters[0].id}`}
           className="label mt-8 flex items-center gap-2 text-white/60 transition-colors hover:text-white"
         >
-          <ArrowDown /> {chapters.slice(0, 3).map((c) => c.label).join(' · ')} · More
+          <ArrowDown /> {chapters.slice(0, 2).map((c) => c.label).join(' · ')} · More
         </a>
       </div>
 

@@ -9,13 +9,18 @@ import { StoryLoader } from '@/components/story/StoryLoader'
 import { StoryFallback } from '@/components/story/StoryFallback'
 import type { StoryData } from '@/components/story/types'
 
-const resolve = (slugOrUrl: string) => (/^https?:\/\//.test(slugOrUrl) ? null : photo(slugOrUrl))
+/** Photo + its optional focal point from site.ts */
+const focused = (slug: string) => {
+  const f = photography.focus[slug]
+  return f ? { ...photo(slug), focus: f } : photo(slug)
+}
+const resolve = (slugOrUrl: string) => (/^https?:\/\//.test(slugOrUrl) ? null : focused(slugOrUrl))
 
 /** Resolve all story content on the server into plain data (only what's used reaches the client). */
 function storyData(): StoryData {
   const sets = photography.sets.map((s) => ({
     id: s.id, title: s.title, year: s.year,
-    photos: s.photos.map((slug) => ({ slug, ...photo(slug) })),
+    photos: s.photos.map((slug) => ({ slug, ...focused(slug) })),
   }))
   const frames    = sets.reduce((n, s) => n + s.photos.length, 0)
   const years     = sets.map((s) => Number(s.year)).sort()
@@ -50,7 +55,7 @@ function storyData(): StoryData {
     photography: sets.length
       ? {
           sets,
-          opener:  photo(photography.opener),
+          opener:  focused(photography.opener),
           caption: `${openerSet.title}, ${openerSet.year}`,
           specs:   [`${sets.length} sets`, `${frames} frames`, `${years[0]}–${years[years.length - 1]}`],
         }

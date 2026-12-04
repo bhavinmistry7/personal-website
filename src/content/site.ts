@@ -62,13 +62,13 @@ export type Favorite = {
 // ── IDENTITY ─────────────────────────────────────────────────────────────────
 export const profile = {
   name:        'Bhavin Mistry',
-  bio:         'Content Creator · Creative Director · NJ/NYC',   // one line under the name
-  title:       'Content Creator · Creative Director',             // used in page title + share card
+  bio:         'tech & content',   // one line under the name (kept lowercase)
+  title:       'tech & content',   // used in page title, share card and OG image
   location:    'NJ / NYC',
-  email:       'bhavinmistry198@gmail.com',
+  email:       'bhavinmistrymedia@gmail.com',
   url:         'https://www.bhavinmistry.club',   // primary host (bhavinmistry.club redirects here)
-  description: 'Bhavin Mistry: content creator and creative director in NJ/NYC. Links, brand work, photography and partnerships.',
-  avatar:      'me-portrait',  // black & white crop is set in scripts/optimize-photos.mjs → TRANSFORMS
+  description: 'Bhavin Mistry: tech & content. Links, videos, photography, projects and brand partnerships, NJ/NYC.',
+  avatar:      'me-portrait',  // crop is set in scripts/optimize-photos.mjs → TRANSFORMS
 }
 
 // ── SOCIALS (icon row under the bio, and the first link rows) ────────────────
@@ -97,7 +97,7 @@ export const linkDisclosure = 'Some links are affiliate links. I may earn a comm
 // Videos: put the source in the videos folder, add an entry, run `npm run videos`.
 // Entries with `brand` go in the "Brand partnerships" row, the rest in "Selected work".
 export const creator = {
-  intro: 'I make videos about money, school, and what it actually costs to live well in NJ/NYC. Real numbers, no fluff.',
+  intro: 'documenting my 20s the best way i know',
   videos: [
     { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },
     { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },
@@ -133,6 +133,12 @@ export const photography = {
       photos: ['dsc09381', 'dsc09339', 'dsc09748', 'dsc09369', 'dsc09503', 'dsc09180'],
     },
   ] satisfies PhotoSet[],
+  // Optional focal point per photo (CSS object-position, "x% y%"), used wherever
+  // a photo is cropped to fit, e.g. the opener on a portrait phone screen.
+  // Default is the centre. Example: 'dsc01699': '30% 50%' keeps the singer in frame.
+  focus: {
+    'dsc01699': '30% 50%',
+  } as Record<string, string>,
 }
 
 // ── 03 PROJECTS ──────────────────────────────────────────────────────────────
@@ -171,7 +177,7 @@ export const favorites = {
 
 // ── 05 WORK WITH ME ──────────────────────────────────────────────────────────
 export const workWithMe = {
-  pitch: 'I partner with brands that fit how I already live: style, grooming, finance, lifestyle. I also help businesses with their content, from concept and shoot direction through to the edit.',
+  pitch: 'I partner with brands that fit how I already live: fashion, technology, finance, lifestyle. I also help businesses with their content, from concept and shoot direction through to the edit.',
   offers: [
     { title: 'Brand partnerships',  description: 'Sponsored short-form content, integrations and launch campaigns for Instagram and TikTok.' },
     { title: 'Creative direction',  description: 'Content strategy, concepts and shoot direction for businesses building their own channels.' },
@@ -192,7 +198,7 @@ export const workWithMe = {
 export const chapters = [
   { id: 'creator',      n: '01', label: 'Content Creator', intro: creator.intro },
   { id: 'photography',  n: '02', label: 'Photography',     intro: 'Concerts, cities and portraits, shot on assignment and for myself.' },
-  { id: 'projects',     n: '03', label: 'Projects',        intro: "Things I've built across data, AI and the web." },
+  { id: 'projects',     n: '03', label: 'Projects',        intro: 'exploring my passions through technology' },
   { id: 'favorites',    n: '04', label: 'Favorites',       intro: 'Gear and things I actually use.' },
   { id: 'work-with-me', n: '05', label: 'Work with me',    intro: '' },
 ] as const

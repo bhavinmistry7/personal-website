@@ -88,9 +88,9 @@ export function Lightbox({
           </div>
 
           <div className="pb-safe absolute inset-x-0 bottom-0 flex items-center justify-between px-4 md:px-6">
-            <button type="button" onClick={() => go(-1)} className="label h-11 px-1">← Prev</button>
+            <button type="button" onClick={() => go(-1)} className="label h-11 shrink-0 whitespace-nowrap px-1">← Prev</button>
             <p className="label truncate px-3 text-white/60">{item.caption}</p>
-            <button type="button" onClick={() => go(1)} className="label h-11 px-1">Next →</button>
+            <button type="button" onClick={() => go(1)} className="label h-11 shrink-0 whitespace-nowrap px-1">Next →</button>
           </div>
         </div>
       )}

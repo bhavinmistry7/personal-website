@@ -5,6 +5,7 @@ export type Photo = {
   width:       number
   height:      number
   color:       string   // dominant colour, shown while the image loads
+  focus?:      string   // object-position when cropped (site.ts → photography.focus)
 }
 
 const photos = manifest as Record<string, Photo>

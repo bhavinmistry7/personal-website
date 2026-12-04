@@ -96,11 +96,11 @@ export function VideoLightbox({
           </div>
 
           <div className="pb-safe flex items-center justify-between gap-3 px-4 md:px-6">
-            <button type="button" onClick={() => go(-1)} className="label h-11 px-1">← Prev</button>
+            <button type="button" onClick={() => go(-1)} className="label h-11 shrink-0 whitespace-nowrap px-1">← Prev</button>
             <p className="label truncate text-center text-white/70">
               {item.brand ? `${item.brand} · ` : ''}{item.title}
             </p>
-            <button type="button" onClick={() => go(1)} className="label h-11 px-1">Next →</button>
+            <button type="button" onClick={() => go(1)} className="label h-11 shrink-0 whitespace-nowrap px-1">Next →</button>
           </div>
         </div>
       )}
