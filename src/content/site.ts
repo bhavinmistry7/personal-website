@@ -5,8 +5,8 @@
 // `npm run dev` with a TODO tag, and is hidden automatically in production.
 // Photos: refer to them by slug (filename in /public/photos without .jpg).
 //   Add originals to /originals, then `npm run photos`.
-// Videos: refer to them by slug (filename in /public/videos without .mp4).
-//   Add MP4s to /originals/videos, then `npm run videos`.
+// Videos: list them in creator.videos (source path in ~/Downloads/website videos),
+//   then `npm run videos`.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type LinkItem = {
@@ -49,10 +49,6 @@ export type CreatorVideo = {
   draft?: boolean
 }
 
-export type Video =
-  | { id: string; title: string; year: string; platform: 'youtube'; videoId: string; draft?: boolean }
-  | { id: string; title: string; year: string; platform: 'tiktok' | 'instagram'; href: string; poster: string; draft?: boolean }
-
 export type Favorite = {
   id:     string
   name:   string
@@ -78,7 +74,7 @@ export const profile = {
 // ── SOCIALS (icon row under the bio, and the first link rows) ────────────────
 export const socials: LinkItem[] = [
   { id: 'instagram', label: 'Instagram', handle: '@bhavinmistryy', href: 'https://www.instagram.com/bhavinmistryy/' },
-  { id: 'tiktok',    label: 'TikTok',    handle: '',               href: '' },  // TODO(Bhavin): URL + handle
+  { id: 'tiktok',    label: 'TikTok',    handle: '@bhxvinn',       href: 'https://www.tiktok.com/@bhxvinn' },
 ]
 
 // ── LINKS (first screen, top to bottom) ──────────────────────────────────────
@@ -100,21 +96,20 @@ export const linkDisclosure = 'Some links are affiliate links. I may earn a comm
 // ── 01 CONTENT CREATOR ───────────────────────────────────────────────────────
 // Videos: put the source in the videos folder, add an entry, run `npm run videos`.
 // Entries with `brand` go in the "Brand partnerships" row, the rest in "Selected work".
-// TODO(Bhavin): titles and years are drafts (cleaned-up filenames); rewrite them.
 export const creator = {
-  // TODO(Bhavin): draft copy, rewrite in your voice
-  intro: 'I make short-form videos about money, school, birthdays and everyday life in NJ/NYC, and partner with brands that fit how I actually live.',
+  intro: 'I make videos about money, school, and what it actually costs to live well in NJ/NYC. Real numbers, no fluff.',
   videos: [
-    { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },
-    { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },
-    { id: 'invest-1000',    title: 'Investing $1,000',              year: '2026', file: 'invest $1000.mp4' },
-    { id: 'gpa-journey',    title: 'My GPA journey',                year: '2026', file: 'gpa journey video.mp4' },
-    { id: 'bday-cost',      title: 'What a birthday party costs',   year: '2026', file: 'bday party cost video.mp4' },
+    // TODO(Bhavin): title + year are drafts (cleaned-up filenames) on every line marked TODO
+    { id: 'quince-fall',    brand: 'Quince',    title: 'Fall fits with Quince',      year: '2026', file: 'copy_1BD5CA6B-BA35-4237-8077-81A52EEFFB87 2.MOV' },  // TODO(Bhavin)
+    { id: 'old-spice',      brand: 'Old Spice', title: 'Old Spice limited edition',  year: '2026', file: 'copy_E12A76AE-4DAD-4539-8458-42C4437977E0.MOV' },  // TODO(Bhavin)
+    { id: 'invest-1000',    title: 'Investing $1,000',              year: '2026', file: 'invest $1000.mp4' },           // TODO(Bhavin)
+    { id: 'gpa-journey',    title: 'My GPA journey',                year: '2026', file: 'gpa journey video.mp4' },      // TODO(Bhavin)
+    { id: 'bday-cost',      title: 'What a birthday party costs',   year: '2026', file: 'bday party cost video.mp4' },  // TODO(Bhavin)
     { id: 'thanksgiving',   title: 'Thanksgiving, grateful',        year: '2026', file: 'horizontal professional content/thanksgiving 2026 - song b color.mp4' },  // vertical despite the folder name
     // horizontal videos (each spans two grid columns; keep them together so rows fill cleanly)
     { id: 'bday-night',     title: 'Birthday night recap',          year: '2026', file: 'bday videp.mp4' },
     { id: 'summer-therapy', title: 'Summer therapy, a short film',  year: '2026', file: 'C2588.mp4' },
-    { id: 'club-sattva',    title: 'Club Sattva, event recap',      year: '2026', file: 'horizontal professional content/sattva recap color.mov' },
+    { id: 'club-sattva',    title: 'Club Sattva, event recap',      year: '2026', file: 'horizontal professional content/sattva recap color.mov' },  // TODO(Bhavin)
   ] as CreatorVideo[],
 }
 
@@ -163,15 +158,7 @@ export const work: Project[] = [
   },
 ]
 
-// ── 04 VIDEOS ────────────────────────────────────────────────────────────────
-// TODO(Bhavin): real videos. YouTube → { platform: 'youtube', videoId }.
-// TikTok / Reels → { platform: 'tiktok' | 'instagram', href, poster: '<photo slug>' }.
-export const videos: Video[] = [
-  { id: 'v-draft-1', title: 'Koad @ Rutgers: live stream', year: '2024', platform: 'tiktok', href: '', poster: 'dsc09878', draft: true },
-  { id: 'v-draft-2', title: 'NAV @ Noto: recap',            year: '2026', platform: 'instagram', href: '', poster: 'dsc01901', draft: true },
-]
-
-// ── 05 FAVORITES / SHOP ──────────────────────────────────────────────────────
+// ── 04 FAVORITES / SHOP ──────────────────────────────────────────────────────
 // TODO(Bhavin): individual items, or leave empty to show only the storefront link.
 export const favorites = {
   storefront: links.find((l) => l.id === 'shopmy')!,
@@ -183,10 +170,9 @@ export const favorites = {
   ] satisfies Favorite[],
 }
 
-// ── 06 WORK WITH ME ──────────────────────────────────────────────────────────
+// ── 05 WORK WITH ME ──────────────────────────────────────────────────────────
 export const workWithMe = {
-  // TODO(Bhavin): draft copy, rewrite in your voice
-  pitch: 'Partnerships with brands I believe in, and creative direction for businesses that want content people actually watch.',
+  pitch: 'I partner with brands that fit how I already live: style, grooming, finance, lifestyle. I also help businesses with their content, from concept and shoot direction through to the edit.',
   offers: [
     { title: 'Brand partnerships',  description: 'Sponsored short-form content, integrations and launch campaigns for Instagram and TikTok.' },
     { title: 'Creative direction',  description: 'Content strategy, concepts and shoot direction for businesses building their own channels.' },
@@ -203,14 +189,13 @@ export const workWithMe = {
 
 // ── CHAPTER INDEX (header + anchors) ─────────────────────────────────────────
 // Numbers are assigned automatically from the chapters that are actually shown.
-// TODO(Bhavin): intros are draft copy. Rewrite in your voice.
+// TODO(Bhavin): Photography, Work and Favorites intros are draft copy. Rewrite in your voice.
 export const chapters = [
   { id: 'creator',      n: '01', label: 'Content Creator', intro: creator.intro },
   { id: 'photography',  n: '02', label: 'Photography',     intro: 'Concerts, cities and portraits, shot on assignment and for myself.' },
   { id: 'work',         n: '03', label: 'Work',            intro: "Things I've built across data, AI and the web." },
-  { id: 'videos',       n: '04', label: 'Videos',          intro: 'Recaps, live streams and short films.' },
-  { id: 'favorites',    n: '05', label: 'Favorites',       intro: 'Gear and things I actually use.' },
-  { id: 'work-with-me', n: '06', label: 'Work with me',    intro: '' },
+  { id: 'favorites',    n: '04', label: 'Favorites',       intro: 'Gear and things I actually use.' },
+  { id: 'work-with-me', n: '05', label: 'Work with me',    intro: '' },
 ] as const
 
 export type ChapterId = (typeof chapters)[number]['id']

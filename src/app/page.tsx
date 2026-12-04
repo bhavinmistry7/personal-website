@@ -1,6 +1,6 @@
 import {
-  chapters, creator, photography, work, videos, favorites,
-  visible, isPending, isDev, intro,
+  chapters, creator, photography, work, favorites,
+  visible, isDev, intro,
 } from '@/content/site'
 import { photo } from '@/lib/photos'
 import { videoMedia } from '@/lib/videos'
@@ -30,7 +30,6 @@ function storyData(): StoryData {
   const brand    = built.filter((v) => v.brand)
   const selected = built.filter((v) => !v.brand)
 
-  const vids  = visible(videos).map((v) => ({ video: v, poster: v.platform === 'youtube' ? null : photo(v.poster), pending: isPending(v) }))
   const picks = visible(favorites.items).map((f) => ({ ...f, photo: resolve(f.image) }))
   const store = isDev || favorites.storefront.href ? favorites.storefront : null
 
@@ -39,7 +38,6 @@ function storyData(): StoryData {
     creator:     built.length > 0,
     photography: sets.length > 0,
     work:        work.length > 0,
-    videos:      vids.length > 0,
     favorites:   picks.length > 0 || !!store,
     'work-with-me': true,
   }
@@ -58,7 +56,6 @@ function storyData(): StoryData {
         }
       : null,
     work,
-    videos:    vids,
     favorites: has.favorites ? { items: picks, storefront: store, disclosure: favorites.disclosure } : null,
   }
 }

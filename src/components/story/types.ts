@@ -1,4 +1,4 @@
-import type { Favorite, LinkItem, Project, Video } from '@/content/site'
+import type { Favorite, LinkItem, Project } from '@/content/site'
 import type { Photo } from '@/lib/photos'
 import type { CreatorItem } from '../CreatorVideos'
 
@@ -13,7 +13,6 @@ export type StoryData = {
     specs:   [string, string, string]
   } | null
   work:      Project[]
-  videos:    { video: Video; poster: Photo | null; pending: boolean }[]
   favorites: {
     items:      (Favorite & { photo: Photo | null })[]
     storefront: LinkItem | null

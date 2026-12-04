@@ -8,7 +8,6 @@ import { Chapter } from '../Chapter'
 import { PhotoOpener } from '../photography/PhotoOpener'
 import { PhotoColumn } from '../photography/PhotoColumn'
 import { WorkIndex } from '../WorkIndex'
-import { VideoCard } from '../VideoCard'
 import { Favorites } from '../Favorites'
 import { WorkWithMe } from '../WorkWithMe'
 import { CreatorVideos } from '../CreatorVideos'
@@ -73,18 +72,6 @@ export default function Story({ data, swap }: { data: StoryData; swap: SwapState
       {data.work.length > 0 && (
         <Chapter id="work" n={n('work')} label="Work" intro={intro('work')} specs={[`${data.work.length} projects`, 'Data · AI · Web', 'GitHub ↗']} seen={seen('work')}>
           <WorkIndex projects={data.work} />
-        </Chapter>
-      )}
-
-      {data.videos.length > 0 && (
-        <Chapter id="videos" n={n('videos')} label="Videos" intro={intro('videos')} specs={[`${data.videos.length} videos`, 'Tap to play', 'Sound on']} seen={seen('videos')}>
-          <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-y-16 px-4 pb-[24svh] sm:grid-cols-2 sm:gap-x-6 md:px-6">
-            {data.videos.map(({ video, poster, pending }) => (
-              <li key={video.id} className={video.platform === 'youtube' ? 'sm:col-span-2' : 'mx-auto w-full max-w-[20rem]'}>
-                <VideoCard video={video} poster={poster} pending={pending} />
-              </li>
-            ))}
-          </ul>
         </Chapter>
       )}
 

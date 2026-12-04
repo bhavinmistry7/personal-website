@@ -79,21 +79,6 @@ export function StoryFallback({ data }: { data: StoryData }) {
         </section>
       )}
 
-      {data.videos.length > 0 && (
-        <section id="videos">
-          <Head id="videos" />
-          <ul className="label space-y-2 px-4 pb-[20svh] md:px-6">
-            {data.videos.map(({ video }) => (
-              <li key={video.id}>
-                <a href={video.platform === 'youtube' ? `https://www.youtube.com/watch?v=${video.videoId}` : video.href || undefined}>
-                  {video.title}, {video.year}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {data.favorites && (
         <section id="favorites">
           <Head id="favorites" />
