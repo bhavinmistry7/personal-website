@@ -1,4 +1,4 @@
-import { MaskReveal } from './MaskReveal'
+import { MaskReveal, SeenContext } from './MaskReveal'
 
 type Tone = 'light' | 'dark'
 
@@ -19,6 +19,8 @@ export function Chapter({
   specs,
   tone = 'light',
   className,
+  seen,
+  aliases,
   children,
 }: {
   id:         string
@@ -29,17 +31,21 @@ export function Chapter({
   specs:      [string, string, string]   // top-right, bottom-left, bottom-right
   tone?:      Tone
   className?: string
+  seen?:      boolean                    // already shown in the static fallback: don't re-animate titles
+  aliases?:   string[]                   // old anchor ids that should still land here (e.g. #work → #projects)
   children:   React.ReactNode
 }) {
   const dark = tone === 'dark'
 
   return (
+    <SeenContext.Provider value={!!seen}>
     <section
       id={id}
       data-tone={tone}
       aria-labelledby={`${id}-title`}
       className={`relative ${dark ? 'bg-ink text-paper' : 'bg-paper text-ink'} ${className ?? ''}`}
     >
+      {aliases?.map((a) => <span key={a} id={a} aria-hidden className="absolute top-0" />)}
       <header className="px-4 pb-[8svh] pt-[24svh] md:px-6 md:pt-[28svh]">
         <MaskReveal
           as="h2"
@@ -78,5 +84,6 @@ export function Chapter({
         </div>
       </div>
     </section>
+    </SeenContext.Provider>
   )
 }

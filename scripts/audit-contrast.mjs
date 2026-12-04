@@ -4,6 +4,7 @@
 //   npm run build && npm run start          # in one terminal
 //   npm run audit:contrast                  # in another (defaults to http://localhost:3000)
 //   node scripts/audit-contrast.mjs http://localhost:3124
+//   AUDIT_SETTLE=1000 node scripts/audit-contrast.mjs http://localhost:3123   # against next dev (drafts visible)
 //
 // Re-run whenever photos, scrims or label colours change. Exits 1 if any label
 // is below 4.5:1 (WCAG AA, small text) at its worst pixel.
@@ -20,23 +21,30 @@ import sharp from 'sharp'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const BASE = process.argv[2] ?? 'http://localhost:3000'
+// ms to let scroll-linked/in-view animations settle at each position (raise for `next dev`, which is slower)
+const SETTLE = Number(process.env.AUDIT_SETTLE ?? 160)
 const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
 const L = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const page = await browser.newPage({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+// Freeze video at its poster/first frame: a playing video changes between the
+// with-text and without-text screenshots and would pollute the glyph mask.
+await page.addInitScript(() => { HTMLMediaElement.prototype.play = function () { return Promise.resolve() } })
 await page.goto(BASE, { waitUntil: 'networkidle' })
 // The animated story loads after first paint; audit the real thing, not the fallback
 await page.waitForFunction(() => document.documentElement.dataset.storyReady === 'true', null, { timeout: 20000 })
 await page.waitForTimeout(300)
+// `next dev` floats its own badge over the page; it isn't part of the site
+await page.evaluate(() => document.querySelectorAll('nextjs-portal').forEach((e) => e.remove()))
 await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important} [data-measuring],[data-measuring] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}' })
 
 const SELECTORS = {
-  hero:   '#top h1, #top p, #top a.label, #top ol a > span > span, #top ol a > span:last-child',
+  hero:   '#top h1, #top p, #top h2, #top a.label, #top ol a span',
   corner: 'section[id] > div[aria-hidden] .label',
   header: 'header nav a, header nav .label',
-  book:   '#book .label, #book dt, #book p',
+  outro:  '#work-with-me .label, #work-with-me dt, #work-with-me p, #work-with-me h3',
 }
 
 async function measure(group, sel, scrollY) {
@@ -106,10 +114,10 @@ const H = await page.evaluate(() => document.documentElement.scrollHeight)
 results.push(...await measure('hero', SELECTORS.hero, 0))
 for (let y = 0; y <= H - vh; y += Math.round(vh * 0.2)) {
   await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y)
-  await page.waitForTimeout(160)
+  await page.waitForTimeout(SETTLE)
   results.push(...await measure('corner', SELECTORS.corner, y))
   results.push(...await measure('header', SELECTORS.header, y))
-  results.push(...await measure('book', SELECTORS.book, y))
+  results.push(...await measure('outro', SELECTORS.outro, y))
 }
 mkdirSync('_review', { recursive: true })
 writeFileSync('_review/contrast-report.json', JSON.stringify(results, null, 1))

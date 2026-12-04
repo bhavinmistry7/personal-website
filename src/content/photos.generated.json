@@ -11,12 +11,6 @@
     "height": 1600,
     "color": "#080808"
   },
-  "dsc01423": {
-    "src": "/photos/dsc01423.jpg",
-    "width": 1101,
-    "height": 1101,
-    "color": "#080808"
-  },
   "dsc01699": {
     "src": "/photos/dsc01699.jpg",
     "width": 2400,
@@ -83,10 +77,10 @@
     "height": 2400,
     "color": "#080808"
   },
-  "dsc09878": {
-    "src": "/photos/dsc09878.jpg",
-    "width": 2400,
-    "height": 1600,
-    "color": "#080808"
+  "me-portrait": {
+    "src": "/photos/me-portrait.jpg",
+    "width": 640,
+    "height": 640,
+    "color": "#181818"
   }
 }

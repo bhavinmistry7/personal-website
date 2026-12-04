@@ -18,6 +18,17 @@ const umamiId   = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
 const host      = new URL(profile.url).host
 const umamiDomains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS ?? [host, host.replace(/^www\./, '')].join(',')
 
+// Share image (src/app/og.png/route.tsx). Bump OG_VERSION whenever it changes:
+// iMessage, Instagram, X etc. cache by URL, so a new ?v= makes them re-fetch.
+const OG_VERSION = '3'
+const ogImage = {
+  url:    `${profile.url}/og.png?v=${OG_VERSION}`,   // absolute: https://www.bhavinmistry.club/og.png?v=…
+  width:  1200,
+  height: 630,
+  alt:    `${profile.name}: ${profile.bio}`,
+  type:   'image/png',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title,
@@ -30,16 +41,18 @@ export const metadata: Metadata = {
     siteName:    profile.name,
     title,
     description: profile.description,
+    images:      [ogImage],
   },
   twitter: {
     card:        'summary_large_image',
     title,
     description: profile.description,
+    images:      [ogImage],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor:   '#0A0A0A',
+  themeColor:   '#0E0E0E',
   colorScheme:  'dark',
   viewportFit:  'cover',     // lets the hero run under the notch; safe-area padding keeps text clear
 }

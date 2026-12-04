@@ -3,7 +3,7 @@ import { MaskReveal } from './MaskReveal'
 import { ArrowUpRight } from './Icons'
 
 /** Numbered spec-sheet index. Each row is one link. */
-export function WorkIndex({ projects }: { projects: Project[] }) {
+export function WorkIndex({ projects, n }: { projects: Project[]; n: string }) {
   return (
     <ol className="px-4 pb-[24svh] md:px-6">
       {projects.map((p, i) => (
@@ -14,7 +14,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
             rel="noopener noreferrer"
             className="group grid grid-cols-[2.5rem_1fr_auto] gap-x-3 gap-y-4 py-8 md:grid-cols-[6rem_1fr_14rem_6rem_2rem] md:items-baseline md:py-12"
           >
-            <span className="label text-mute">02.{i + 1}</span>
+            <span className="label text-mute">{n}.{i + 1}</span>
 
             <MaskReveal as="h3" className="text-[clamp(2rem,7vw,5.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em]">
               <span className="inline-block transition-transform duration-500 ease-out group-hover:translate-x-2">{p.title}</span>

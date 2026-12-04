@@ -1,18 +1,18 @@
 'use client'
 
-import { LazyMotion, MotionConfig } from 'framer-motion'
-
-const loadFeatures = () => import('./motion-features').then((mod) => mod.default)
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 
 /**
- * - LazyMotion: only the small `m` core ships up front; animation features
- *   load in a separate chunk after paint (keeps the LCP path light).
+ * - LazyMotion with features passed synchronously: the whole Story (which is
+ *   the only thing that uses motion) is already a lazy chunk, so the animation
+ *   features ship inside it as one piece instead of a second request that
+ *   would delay the reveals after the swap.
  *   `strict` makes any accidental full `motion.*` import an error.
  * - reducedMotion="user": honours the OS "reduce motion" setting.
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <LazyMotion features={loadFeatures} strict>
+    <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   )

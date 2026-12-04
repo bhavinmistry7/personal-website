@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "audit:contrast": "node scripts/audit-contrast.mjs",
-    "photos": "node scripts/optimize-photos.mjs --prune"
+    "photos": "node scripts/optimize-photos.mjs --prune",
+    "videos": "node --no-warnings scripts/optimize-videos.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -19,6 +20,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
