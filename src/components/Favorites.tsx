@@ -5,16 +5,14 @@ import { isPending } from '@/content/site'
 import type { Photo } from '@/lib/photos'
 import { ArrowUpRight } from './Icons'
 
-/** Catalogue grid of picks + storefront row + affiliate disclosure. */
+/** Catalogue grid of picks + storefront row. */
 export function Favorites({
   items,
   storefront,
-  disclosure,
   n,
 }: {
   items:      (Favorite & { photo: Photo | null })[]
   storefront: LinkItem | null
-  disclosure: string
   n:          string
 }) {
   return (
@@ -72,8 +70,6 @@ export function Favorites({
           </span>
         </a>
       )}
-
-      <p className="label mx-auto mt-6 max-w-5xl text-mute">{disclosure}</p>
     </div>
   )
 }

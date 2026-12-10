@@ -61,7 +61,7 @@ function storyData(): StoryData {
         }
       : null,
     projects,
-    favorites: has.favorites ? { items: picks, storefront: store, disclosure: favorites.disclosure } : null,
+    favorites: has.favorites ? { items: picks, storefront: store } : null,
   }
 }
 

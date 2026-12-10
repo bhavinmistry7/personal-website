@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { links, linkDisclosure, visible, isPending, type LinkItem } from '@/content/site'
+import { links, visible, isPending, type LinkItem } from '@/content/site'
 import { photo } from '@/lib/photos'
 import { trackClick } from '@/lib/track'
 import { ArrowUpRight } from './Icons'
@@ -35,8 +35,8 @@ function Thumb({ src, alt }: { src: string; alt: string }) {
 
 /**
  * The link stack: plain server-rendered anchors, so every link works before
- * (and without) JS. Built to grow: group labels, featured rows, affiliate
- * disclosure, all driven by `links` in site.ts.
+ * (and without) JS. Built to grow: group labels and featured rows, all
+ * driven by `links` in site.ts.
  */
 export function LinkList() {
   const groups = grouped(visible(links))
@@ -44,7 +44,6 @@ export function LinkList() {
   return (
     <div className="w-full">
       {groups.map((g, gi) => {
-        const hasSponsored = g.items.some((l) => l.sponsored)
         return (
           <section key={`${g.name ?? 'main'}-${gi}`} aria-label={g.name ?? 'Links'} className={g.name ? 'mt-5' : ''}>   {/* same gap as icons → first hairline */}
             {g.name && (
@@ -102,7 +101,6 @@ export function LinkList() {
                 )
               })}
             </ol>
-            {hasSponsored && <p className="mt-1.5 text-[12px] leading-[1.3] text-mute">{linkDisclosure}</p>}
           </section>
         )
       })}

@@ -91,7 +91,6 @@ export function StoryFallback({ data }: { data: StoryData }) {
               <li><a href={data.favorites.storefront.href || undefined} rel="sponsored noopener noreferrer">Shop everything on ShopMy</a></li>
             )}
           </ul>
-          <p className="label px-4 pb-[20svh] pt-6 text-mute md:px-6">{data.favorites.disclosure}</p>
         </section>
       )}
 

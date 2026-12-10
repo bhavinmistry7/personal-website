@@ -87,9 +87,9 @@ export default function Story({ data, swap }: { data: StoryData; swap: SwapState
       {data.favorites && (
         <Chapter
           id="favorites" n={n('favorites')} label="Favorites" intro={intro('favorites')} seen={seen('favorites')}
-          specs={[data.favorites.items.length ? `${data.favorites.items.length} picks` : 'Storefront', 'via ShopMy', 'Affiliate links']}
+          specs={[data.favorites.items.length ? `${data.favorites.items.length} picks` : 'Storefront', 'via ShopMy', 'Things I use']}
         >
-          <Favorites items={data.favorites.items} storefront={data.favorites.storefront} disclosure={data.favorites.disclosure} n={n('favorites')} />
+          <Favorites items={data.favorites.items} storefront={data.favorites.storefront} n={n('favorites')} />
         </Chapter>
       )}
 

@@ -18,7 +18,7 @@ export type LinkItem = {
   featured?:    boolean         // larger row: optional thumbnail + one-line description
   thumbnail?:   string          // featured rows: photo slug or absolute image URL
   description?: string          // featured rows: one line
-  sponsored?:   boolean         // affiliate / shop link → rel="sponsored"; its group shows the disclosure
+  sponsored?:   boolean         // affiliate / shop link → rel="sponsored"
   draft?:       boolean
 }
 
@@ -79,21 +79,20 @@ export const socials: LinkItem[] = [
 
 // ── LINKS (first screen, top to bottom) ──────────────────────────────────────
 // Add a link = add one object. Examples:
-//   normal:    { id: 'x', label: 'Brand: 15% off', handle: 'Code BHAVIN', href: 'https://…', group: 'Shop', sponsored: true }
-//   featured:  { id: 'y', label: 'My ShopMy', description: 'Everything I use', thumbnail: '<photo slug or URL>', href: 'https://…', group: 'Shop', featured: true, sponsored: true }
+//   normal:    { id: 'x', label: 'Brand: 15% off', handle: 'Code BHAVIN', href: 'https://…', sponsored: true }
+//   featured:  { id: 'y', label: 'My ShopMy', description: 'Everything I use', thumbnail: '<photo slug or URL>', href: 'https://…', featured: true, sponsored: true }
 // Keep links of the same group next to each other.
 export const links: LinkItem[] = [
   ...socials,
   // Amazon Associates link: keep the URL exactly as Amazon gives it (tag + query params)
-  { id: 'amazon-list', label: 'My Amazon favorites', handle: 'Amazon', href: 'https://www.amazon.com/shop/bhavinmistryy/list/3S8YU3ZEFJP7U?linkCode=spc&tag=bhavinmistry-20&domainId=influencer&asc_contentid=amzn1.ideas.3S8YU3ZEFJP7U&ccs_id=b9128b5b-e930-485f-b0f8-47e9fa77a9cb', group: 'Shop', featured: false, sponsored: true },
+  { id: 'amazon-list', label: 'My Amazon favorites', handle: 'Amazon', href: 'https://www.amazon.com/shop/bhavinmistryy/list/3S8YU3ZEFJP7U?linkCode=spc&tag=bhavinmistry-20&domainId=influencer&asc_contentid=amzn1.ideas.3S8YU3ZEFJP7U&ccs_id=b9128b5b-e930-485f-b0f8-47e9fa77a9cb', sponsored: true },
   // TODO(Bhavin): more shop / affiliate links. Entries without an href only show in `npm run dev`.
-  { id: 'shopmy', label: 'ShopMy storefront', description: 'Everything I use and recommend, in one place', href: '', group: 'Shop', featured: true, sponsored: true },
-  { id: 'aff-1',  label: 'Brand name: 15% off', handle: 'Code BHAVIN', href: '', group: 'Shop', sponsored: true, draft: true },
-  { id: 'aff-2',  label: 'Camera gear',         handle: 'Amazon',      href: '', group: 'Shop', sponsored: true, draft: true },
+  { id: 'shopmy', label: 'ShopMy storefront', description: 'Everything I use and recommend, in one place', href: '', featured: true, sponsored: true },
+  { id: 'aff-1',  label: 'Brand name: 15% off', handle: 'Code BHAVIN', href: '', sponsored: true, draft: true },
+  { id: 'aff-2',  label: 'Camera gear',         handle: 'Amazon',      href: '', sponsored: true, draft: true },
   { id: 'fav-1',  label: 'Current read',        handle: 'Book',        href: '', group: 'Favorites', draft: true },
 ]
 
-export const linkDisclosure = 'Affiliate links. As an Amazon Associate I earn from qualifying purchases.'
 
 // ── 01 CONTENT CREATOR ───────────────────────────────────────────────────────
 // Videos: put the source in the videos folder, add an entry, run `npm run videos`.
@@ -169,7 +168,6 @@ export const projects: Project[] = [
 // TODO(Bhavin): individual items, or leave empty to show only the storefront link.
 export const favorites = {
   storefront: links.find((l) => l.id === 'shopmy')!,
-  disclosure: 'Some links are affiliate links. I may earn a small commission at no cost to you.',
   items: [
     { id: 'f-draft-1', name: 'Camera body',   brand: 'Brand', price: '$—', image: 'dsc02142-2', href: '', draft: true },
     { id: 'f-draft-2', name: 'Sunglasses',    brand: 'Brand', price: '$—', image: 'dsc09369',   href: '', draft: true },

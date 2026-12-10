@@ -16,7 +16,6 @@ export type StoryData = {
   favorites: {
     items:      (Favorite & { photo: Photo | null })[]
     storefront: LinkItem | null
-    disclosure: string
   } | null
 }
 
