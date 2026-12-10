@@ -84,14 +84,16 @@ export const socials: LinkItem[] = [
 // Keep links of the same group next to each other.
 export const links: LinkItem[] = [
   ...socials,
-  // TODO(Bhavin): real shop / affiliate links. These drafts only show in `npm run dev`.
+  // Amazon Associates link: keep the URL exactly as Amazon gives it (tag + query params)
+  { id: 'amazon-list', label: 'My Amazon favorites', href: 'https://www.amazon.com/shop/bhavinmistryy/list/3S8YU3ZEFJP7U?linkCode=spc&tag=bhavinmistry-20&domainId=influencer&asc_contentid=amzn1.ideas.3S8YU3ZEFJP7U&ccs_id=b9128b5b-e930-485f-b0f8-47e9fa77a9cb', group: 'Shop', featured: true, sponsored: true },
+  // TODO(Bhavin): more shop / affiliate links. Entries without an href only show in `npm run dev`.
   { id: 'shopmy', label: 'ShopMy storefront', description: 'Everything I use and recommend, in one place', href: '', group: 'Shop', featured: true, sponsored: true },
   { id: 'aff-1',  label: 'Brand name: 15% off', handle: 'Code BHAVIN', href: '', group: 'Shop', sponsored: true, draft: true },
   { id: 'aff-2',  label: 'Camera gear',         handle: 'Amazon',      href: '', group: 'Shop', sponsored: true, draft: true },
   { id: 'fav-1',  label: 'Current read',        handle: 'Book',        href: '', group: 'Favorites', draft: true },
 ]
 
-export const linkDisclosure = 'Some links are affiliate links. I may earn a commission.'
+export const linkDisclosure = 'Some links are affiliate links. As an Amazon Associate I earn from qualifying purchases.'
 
 // ── 01 CONTENT CREATOR ───────────────────────────────────────────────────────
 // Videos: put the source in the videos folder, add an entry, run `npm run videos`.
