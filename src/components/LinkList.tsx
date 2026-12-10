@@ -46,9 +46,9 @@ export function LinkList() {
       {groups.map((g, gi) => {
         const hasSponsored = g.items.some((l) => l.sponsored)
         return (
-          <section key={`${g.name ?? 'main'}-${gi}`} aria-label={g.name ?? 'Links'} className={g.name ? 'mt-6' : ''}>
+          <section key={`${g.name ?? 'main'}-${gi}`} aria-label={g.name ?? 'Links'} className={g.name ? 'mt-5' : ''}>   {/* same gap as icons → first hairline */}
             {g.name && (
-              <h2 className="mb-2 text-[13px] text-mute">{g.name}</h2>
+              <h2 className="mb-2 text-[14px] font-normal leading-none text-mute">{g.name}</h2>
             )}
             <ol>
               {g.items.map((link) => {
@@ -102,7 +102,7 @@ export function LinkList() {
                 )
               })}
             </ol>
-            {hasSponsored && <p className="mt-2 text-[12px] leading-snug text-mute">{linkDisclosure}</p>}
+            {hasSponsored && <p className="mt-1.5 text-[12px] leading-[1.3] text-mute">{linkDisclosure}</p>}
           </section>
         )
       })}
